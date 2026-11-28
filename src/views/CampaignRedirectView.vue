@@ -72,7 +72,13 @@ async function handleAttribution() {
       if (isMobile) {
         status.value = 'redirecting'
         showDirectButton.value = true
-        openStore()
+        // Try the installed app first (carries the click token via deep link); fall back to store.
+        if (deepLinkUrl.value) {
+          try { window.location.href = deepLinkUrl.value } catch {}
+          setTimeout(() => openStore(), 1500)
+        } else {
+          openStore()
+        }
       } else {
         status.value = 'desktop'
       }
